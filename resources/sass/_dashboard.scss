@@ -1,0 +1,49 @@
+.dashboard-home {
+  .top-cards { margin-bottom: 1.25rem; }
+
+  .stat-card { border-radius: 10px; padding: 1rem; background: #fff; }
+  .stat-label { color: $muted; margin: 0; }
+  .stat-value { font-size: 1.6rem; margin: 0.15rem 0 0; }
+
+  .charts {
+    .card { border-radius: 10px; }
+    .card-title { font-weight: 600; margin-bottom: 1rem; }
+  }
+
+  @media (max-width: 768px) {
+    .top-cards .col-md-3 { flex: 1 1 45%; }
+  }
+}
+// Dashboard cards and snapshot chart area
+
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacer-3;
+}
+
+.dashboard-card {
+  padding: $spacer-4;
+  background: $card-bg;
+  color: #222;
+  border-radius: $border-radius;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.dashboard-card .label { font-size: .9rem; opacity: .9 }
+.dashboard-card .value { font-size: 2rem; font-weight: 600 }
+.dashboard-card .label { font-size: .85rem; color: $muted; margin-bottom: .5rem }
+.dashboard-card .value { font-size: 2.2rem; font-weight: 700; color: #111 }
+
+.dashboard-grid {
+  margin-top: $spacer-4;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacer-3;
+}
+
+.chart-card { padding: $spacer-4; height: 320px }
+.chart-snapshot { margin-top: $spacer-4; }

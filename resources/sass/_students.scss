@@ -1,0 +1,12 @@
+// Students list and form styles
+
+.students-list {
+  .search-row { display:flex; gap:$spacer-2; margin-bottom:$spacer-3; }
+
+  .student-table td, .student-table th { vertical-align: middle; }
+}
+
+.student-form { 
+  .form-row { display:flex; gap:$spacer-2; }
+  .avatar { width:56px; height:56px; border-radius:50%; overflow:hidden; }
+}

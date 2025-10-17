@@ -1,0 +1,47 @@
+// Faculty list & form specific styles
+
+.faculty-page {
+	.faculty-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:$spacer-3; }
+
+	.card {
+		background: #fff;
+		border-radius: 10px;
+		box-shadow: 0 6px 18px rgba(20,20,36,0.06);
+		padding: 1rem;
+		margin-bottom: $spacer-4;
+	}
+
+	.faculty-table {
+		width: 100%;
+		border-collapse: collapse;
+
+		thead th {
+			background: #fafafa;
+			font-weight: 600;
+			padding: .9rem;
+			text-align: left;
+		}
+
+		tbody td {
+			padding: .75rem;
+			border-top: 1px solid #eef0f2;
+		}
+
+		.actions {
+			display: flex;
+			gap: .5rem;
+
+			.btn { padding: .4rem .6rem; font-size: .85rem; }
+		}
+	}
+
+	.faculty-form .row { gap: $spacer-2; }
+
+	.empty-state {
+		padding: 2rem;
+		text-align: center;
+		color: $muted;
+	}
+
+	.btn-archive { background: $warning; color: #222; }
+}

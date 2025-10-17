@@ -1,0 +1,89 @@
+// Reports page styles — updated to mirror the requested layout
+.reports-page {
+  .container-card {
+    background: $card-bg;
+    border-radius: $border-radius;
+    padding: $spacer-3;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.03);
+    margin-bottom: $spacer-3;
+  }
+
+  .filters-row {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+  }
+
+  .filters-left { display:flex; gap:12px; align-items:center }
+
+  .report-toggle {
+    display:inline-flex;
+    background: #f5f7fb;
+    border-radius:8px;
+    padding:4px;
+    gap:6px;
+  }
+  .report-toggle button{
+    border: none;
+    background: transparent;
+    padding:10px 18px;
+    border-radius:6px;
+    font-weight:600;
+    color:color-contrast($card-bg);
+    cursor:pointer;
+    transition: background .12s ease, color .12s ease;
+  }
+  .report-toggle .active{
+    background:#0b0b14;
+    color:#fff;
+  }
+
+  .filter-select{
+    background:#f4f5f7;
+    border-radius:6px;
+    padding:10px 12px;
+    min-width:240px;
+    border:1px solid transparent;
+  }
+
+  .generate-btn{
+    background:#0b0b14;
+    color:#fff;
+    border-radius:8px;
+    padding:10px 14px;
+    border:none;
+  }
+
+  .report-preview{
+    margin-top:18px;
+    .preview-card{
+      background:$card-bg;
+      border-radius:8px;
+      padding:18px;
+      border:1px solid rgba(0,0,0,0.05);
+    }
+    table{ width:100%; border-collapse:collapse }
+    th, td{ padding:10px 12px; text-align:left; border-bottom:1px solid rgba(0,0,0,0.04) }
+    th{ font-weight:600; color:color-contrast($card-bg) }
+    td{ color:rgba(0,0,0,0.65) }
+    .badge-active{ background:#0b0b14; color:#fff; padding:6px 10px; border-radius:999px; font-size:12px }
+  }
+
+  /* clickable rows visual cue */
+  .clickable-row{ cursor:pointer }
+  .clickable-row:hover{ background: rgba(0,0,0,0.02) }
+
+  .summary-row{ display:flex; gap:18px; margin-top:18px }
+  .summary-card{
+    flex:1 1 0;
+    background:$card-bg;
+    border-radius:8px;
+    padding:18px;
+    text-align:center;
+    border:1px solid rgba(0,0,0,0.03);
+  }
+  .summary-card .big{ font-size:28px; font-weight:700 }
+  .summary-card .label{ color:rgba(0,0,0,0.45) }
+}

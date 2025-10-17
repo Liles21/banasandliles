@@ -1,0 +1,124 @@
+import React, { useEffect, useState } from "react";
+import axios from "axios";
+import { Bar } from "react-chartjs-2";
+import { useNavigate } from "react-router-dom";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
+
+ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+
+const DashboardHome = () => {
+  const [summary, setSummary] = useState(null);
+  const headers = { Authorization: `Bearer ${localStorage.getItem("token")}` };
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    axios.get("/dashboard-summary", { headers }).then((res) => setSummary(res.data));
+  }, []);
+
+  if (!summary) return <p>Loading dashboard...</p>;
+
+  const cards = [
+    { label: "Students", value: summary.students, icon: "🎓", color: "primary" },
+    { label: "Faculty", value: summary.faculties, icon: "👨‍🏫", color: "success" },
+    { label: "Departments", value: summary.departments, icon: "🏢", color: "info" },
+    { label: "Courses", value: summary.courses, icon: "📘", color: "warning" },
+    { label: "Majors", value: summary.majors, icon: "📚", color: "secondary" },
+    { label: "Academic Years", value: summary.academic_years, icon: "📅", color: "danger" },
+  ];
+
+  return (
+  <div className="dashboard-home container-wide">
+      <div className="top-cards row gx-3">
+        {cards.slice(0, 4).map((card, i) => (
+          <div key={i} className="col-md-3 mb-3">
+            <div className={`stat-card card h-100 border-0 shadow-sm`}>
+              <div className="card-body d-flex justify-content-between align-items-start">
+                <div>
+                  <p className="stat-label text-muted">{card.label}</p>
+                  <h3 className="stat-value">{card.value}</h3>
+                </div>
+                <div className="stat-icon" aria-hidden>
+                  <span style={{ fontSize: "1.8rem" }}>{card.icon}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="charts row mt-4 gx-4">
+        <div className="col-lg-7 mb-4">
+          <div className="card h-100 shadow-sm">
+            <div className="card-body">
+              <h5 className="card-title">Students by Major</h5>
+              <Bar
+                data={{
+                  labels: summary.students_by_major_items.map(i => i.name),
+                  datasets: [
+                    {
+                      label: "Students",
+                      data: summary.students_by_major_items.map(i => i.count),
+                      backgroundColor: '#ff6b24',
+                    },
+                  ],
+                }}
+                options={{
+                  responsive: true,
+                  plugins: { legend: { display: false } },
+                  onClick: (evt, elements) => {
+                    if (!elements.length) return;
+                    const idx = elements[0].index;
+                    const item = summary.students_by_major_items[idx];
+                    if (item) {
+                      // navigate to students list filtered by major
+                      navigate(`/students?major_id=${item.id}`);
+                    }
+                  }
+                }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="col-lg-5 mb-4">
+          <div className="card h-100 shadow-sm">
+            <div className="card-body">
+              <h5 className="card-title">Faculty by Department</h5>
+              {/* placeholder pie - using Bar data for now if not provided */}
+              <Bar
+                data={{
+                  labels: summary.faculty_by_department_items.map(i => i.name),
+                  datasets: [
+                    { label: 'Faculty', data: summary.faculty_by_department_items.map(i => i.count), backgroundColor: ['#1cc88a','#36b9cc','#f6c23e','#4e73df','#858796'] }
+                  ]
+                }}
+                options={{
+                  responsive: true,
+                  plugins: { legend: { display: false } },
+                  onClick: (evt, elements) => {
+                    if (!elements.length) return;
+                    const idx = elements[0].index;
+                    const item = summary.faculty_by_department_items[idx];
+                    if (item) {
+                      navigate(`/faculty?department_id=${item.id}`);
+                    }
+                  }
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default DashboardHome;

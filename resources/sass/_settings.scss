@@ -1,0 +1,11 @@
+// Settings page styles
+
+.settings-tabs {
+  .nav-tabs { margin-bottom: $spacer-3; }
+
+  .tab-panel {
+    background: $card-bg;
+    padding: $spacer-3;
+    border-radius: $border-radius;
+  }
+}
